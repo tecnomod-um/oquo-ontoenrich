@@ -16,7 +16,7 @@
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#"
      xmlns:QualityModel="http://purl.org/net/QualityModel#">
     <owl:Ontology rdf:about="https://purl.org/oquo-ontoenrich">
-        <owl:versionIRI rdf:resource="https://purl.org/oquo-ontoenrich/v1.0.0"/>
+        <owl:versionIRI rdf:resource="https://purl.org/oquo-ontoenrich/v1.0.1"/>
         <owl:imports rdf:resource="https://purl.org/oquo-oquare-qm/v1.0.0"/>
     </owl:Ontology>
     
@@ -74,7 +74,7 @@
                 <owl:hasValue rdf:resource="https://purl.org/oquo-ontoenrich#CpeMetricRawScale"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>Percentage of tokens of a class that are classes in other ontologies.</obo:IAO_0000115>
+        <obo:IAO_0000115>The Cross-Product Extension metrics of a class (CPE_cls) measures the proportion of tokens in a class label T(c) that align as contiguous fragments (subsequences) with the labels of other classes, denoted by M(c) subset of or equal to T(c). Depending on whether target matches are searched within the same ontology (intra-CPE) or across external ontologies (extra-CPE), the metric captures internal lexical redundancy or external coverage. CPE_cls(c) = |M(c)| / |T(c)|, where M(c) is the set of tokens in T(c) aligned as contiguous fragments (subsequences) with the labels of other classes, and T(c) is the token sequence (label) of class c.</obo:IAO_0000115>
         <rdf1:acronym>CPE</rdf1:acronym>
         <rdfs:label>CPE Metric</rdfs:label>
     </owl:Class>
@@ -91,7 +91,7 @@
                 <owl:hasValue rdf:resource="https://purl.org/oquo-ontoenrich#LocalityMetricRawScale"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>Value between 0 and 1 that measure how close are classes that exhibit a Lexical Regularity in the hierarchy.</obo:IAO_0000115>
+        <obo:IAO_0000115>The locality measure (Loc(LR)) is the median of the distance function (DF) over all pairs of classes exhibiting the LR (c_i, c_j in C_LR with i &lt; j). This locality measure lies in [0, 1], where 1 indicates closeness in the hierarchy and 0 indicates distance. The distance function measures the hierarchical distance between two ontology classes (OC_1 and OC_2) using two sub-graphs extracted from both classes. Each subgraph (cA(OC_n)) contains those classes (ancestors) in the path from a class OC_n to the root through "subClassOf" relationships. The intersection of two subgraphs represents their set of common ancestors, which is denoted as int = cA(OC_1) intersection cA(OC_2). DF(OC_1, OC_2) = 1 - ((|cA(OC_1)| + |cA(OC_2)|) - |int|) / (|cA(OC_1)| + |cA(OC_2)|), where Loc(LR) is the locality measure over pairs (c_i, c_j) of classes in the lexical regularity set C_LR (with i &lt; j), DF(OC_1, OC_2) is the distance function in [0, 1] between ontology classes OC_1 and OC_2, cA(OC_n) is the set of ancestor classes in the path from OC_n to the root via "subClassOf" relationships, and int is the intersection cA(OC_1) intersection cA(OC_2) of common ancestors.</obo:IAO_0000115>
         <rdf1:acronym>LOC</rdf1:acronym>
         <rdfs:label>Locality Metric</rdfs:label>
     </owl:Class>
@@ -108,7 +108,7 @@
                 <owl:hasValue rdf:resource="https://purl.org/oquo-ontoenrich#ModularityMetricRawScale"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>Given certain set of Classes of Interest (CI), the metric calculates how the classes that exhibit a Lexical Regularity are descendant of the CIs</obo:IAO_0000115>
+        <obo:IAO_0000115>Modularity score ([0,1]) of an LR. Given an ontology module, specified by a set of Classes of Interest (CI), the metric calculates how the classes are represented in that module, that is how many classes that exhibit the LR are descendants of CIs. Mod(LR, c) = |C_LR intersection desc(c)| / |C_LR|, for all c in CI, where C_LR is the set of classes exhibiting the lexical regularity (LR), desc(c) is the set of descendant classes of c, and CI is the set of Classes of Interest.</obo:IAO_0000115>
         <rdf1:acronym>MOD</rdf1:acronym>
         <rdfs:label>Modularity Metric</rdfs:label>
     </owl:Class>
@@ -131,7 +131,7 @@
     <owl:NamedIndividual rdf:about="https://purl.org/oquo-ontoenrich#CpeMetricRawScale">
         <rdf:type rdf:resource="https://purl.org/oquo#RawScale"/>
         <QualityModel:hasRankigFunction rdf:resource="http://purl.org/net/QualityModel#HigherBest"/>
-        <obo:IAO_0000115>Percentage of tokens of a class that are classes in other ontologies.</obo:IAO_0000115>
+        <obo:IAO_0000115>The Cross-Product Extension metrics of a class (CPE_cls) measures the proportion of tokens in a class label T(c) that align as contiguous fragments (subsequences) with the labels of other classes, denoted by M(c) subset of or equal to T(c). Depending on whether target matches are searched within the same ontology (intra-CPE) or across external ontologies (extra-CPE), the metric captures internal lexical redundancy or external coverage. CPE_cls(c) = |M(c)| / |T(c)|, where M(c) is the set of tokens in T(c) aligned as contiguous fragments (subsequences) with the labels of other classes, and T(c) is the token sequence (label) of class c.</obo:IAO_0000115>
         <rdfs:label>Cpe Metric Raw Scale</rdfs:label>
     </owl:NamedIndividual>
     
@@ -142,7 +142,7 @@
     <owl:NamedIndividual rdf:about="https://purl.org/oquo-ontoenrich#LocalityMetricRawScale">
         <rdf:type rdf:resource="https://purl.org/oquo#RawScale"/>
         <QualityModel:hasRankigFunction rdf:resource="http://purl.org/net/QualityModel#HigherBest"/>
-        <obo:IAO_0000115>Value between 0 and 1 that measure how close are classes that exhibit a Lexical Regularity in the hierarchy.</obo:IAO_0000115>
+        <obo:IAO_0000115>The locality measure (Loc(LR)) is the median of the distance function (DF) over all pairs of classes exhibiting the LR (c_i, c_j in C_LR with i &lt; j). This locality measure lies in [0, 1], where 1 indicates closeness in the hierarchy and 0 indicates distance. The distance function measures the hierarchical distance between two ontology classes (OC_1 and OC_2) using two sub-graphs extracted from both classes. Each subgraph (cA(OC_n)) contains those classes (ancestors) in the path from a class OC_n to the root through "subClassOf" relationships. The intersection of two subgraphs represents their set of common ancestors, which is denoted as int = cA(OC_1) intersection cA(OC_2). DF(OC_1, OC_2) = 1 - ((|cA(OC_1)| + |cA(OC_2)|) - |int|) / (|cA(OC_1)| + |cA(OC_2)|), where Loc(LR) is the locality measure over pairs (c_i, c_j) of classes in the lexical regularity set C_LR (with i &lt; j), DF(OC_1, OC_2) is the distance function in [0, 1] between ontology classes OC_1 and OC_2, cA(OC_n) is the set of ancestor classes in the path from OC_n to the root via "subClassOf" relationships, and int is the intersection cA(OC_1) intersection cA(OC_2) of common ancestors.</obo:IAO_0000115>
         <rdfs:label>Locality Metric Raw Scale</rdfs:label>
     </owl:NamedIndividual>
     
@@ -153,7 +153,7 @@
     <owl:NamedIndividual rdf:about="https://purl.org/oquo-ontoenrich#ModularityMetricRawScale">
         <rdf:type rdf:resource="https://purl.org/oquo#RawScale"/>
         <QualityModel:hasRankigFunction rdf:resource="http://purl.org/net/QualityModel#HigherBest"/>
-        <obo:IAO_0000115>Given certain set of Classes of Interest (CI), the metric calculates how the classes that exhibit a Lexical Regularity are descendant of the CIs</obo:IAO_0000115>
+        <obo:IAO_0000115>Modularity score ([0,1]) of an LR. Given an ontology module, specified by a set of Classes of Interest (CI), the metric calculates how the classes are represented in that module, that is how many classes that exhibit the LR are descendants of CIs. Mod(LR, c) = |C_LR intersection desc(c)| / |C_LR|, for all c in CI, where C_LR is the set of classes exhibiting the lexical regularity (LR), desc(c) is the set of descendant classes of c, and CI is the set of Classes of Interest.</obo:IAO_0000115>
         <rdfs:label>Modularity Metric Raw Scale</rdfs:label>
     </owl:NamedIndividual>
 </rdf:RDF>
